@@ -60,13 +60,17 @@ GitHub 自 2021-08 起禁用 HTTPS Git 的账号密码，push 必须用 Token。
 
 | 字段 | 填什么 |
 | --- | --- |
-| Token name | `deai-homework-push` |
-| Expiration | `30 days`（够用；作业交完自动过期更安全） |
+| Token name | `deai-homework-push`；若红字提示 **Name has already been token**，换一个没用过的名字，如 `deai-push-20261226` |
+| Expiration | `30 days`（`90 days` 也可以，交完作业后建议手动 Revoke） |
 | Description | 可留空 |
 | Resource owner | 选你自己（`hehuangxin`） |
-| Repository access | **Only select repositories** → 勾 `deai-detection-research` |
-| Permissions → Repository permissions | 找到 **Contents**，设为 **Read and write**；其余保持 No access / Read-only |
+| Repository access | **Only select repositories** → 勾 `deai-detection-research`（页面显示 `Selected 1 repository` 即正确） |
+| Permissions | 点 **+ Add permissions** → 在列表里找到 **Contents** → 把它的下拉设为 **Read and write**；其余全部保持 No access |
 
+> 名字重复的两种处理：若之前生成的 token 字符串还留着，直接拿去用即可；
+> 若已丢失（GitHub 不提供二次查看），换个名字新建一个，
+> 再到 Fine-grained tokens 列表把旧 token **Revoke** 掉，避免多余凭据。
+>
 > 若用老版 **Tokens (classic)** → Generate new token (classic)，勾 `repo` 这一项即可，
 > 但权限是整个账号的全部仓库，能细粒度就别用 classic。
 
