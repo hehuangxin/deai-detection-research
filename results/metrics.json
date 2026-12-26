@@ -1,0 +1,211 @@
+{
+  "note": "阈值由 4 篇人写 + 4 篇 AI 标注样本按 Youden's J 校准，样本量小，仅供探索性比较；AUC 为 Mann-Whitney 估计。",
+  "thresholds": {
+    "ppl": -0.25151,
+    "burstiness": -1.15375,
+    "gltr": -2.28089,
+    "detectgpt": 0.63185,
+    "binoculars": -0.17139,
+    "ensemble": 0.17272
+  },
+  "per_detector": {
+    "ppl": {
+      "原理": "困惑度（GPTZero 分量）",
+      "auc": 0.75,
+      "auc_best_direction": 0.75,
+      "direction_flipped": false,
+      "pos_z": {
+        "n": 4,
+        "mean": 0.7551,
+        "std": 1.2571,
+        "min": -0.7361,
+        "max": 2.6624
+      },
+      "neg_z": {
+        "n": 4,
+        "mean": -0.678,
+        "std": 0.0388,
+        "min": -0.7199,
+        "max": -0.6181
+      },
+      "confusion": {
+        "threshold": -0.2515115072814132,
+        "TP": 3,
+        "FP": 0,
+        "TN": 4,
+        "FN": 1,
+        "TPR": 0.75,
+        "FPR(误报率)": 0.0,
+        "FNR(漏报率)": 0.25,
+        "accuracy": 0.875,
+        "precision": 1.0,
+        "F1": 0.8571
+      }
+    },
+    "burstiness": {
+      "原理": "句级困惑度突发性（GPTZero 分量）",
+      "auc": 0.25,
+      "auc_best_direction": 0.75,
+      "direction_flipped": true,
+      "pos_z": {
+        "n": 4,
+        "mean": 0.3591,
+        "std": 0.3523,
+        "min": -0.1537,
+        "max": 0.8148
+      },
+      "neg_z": {
+        "n": 4,
+        "mean": 0.6623,
+        "std": 0.1439,
+        "min": 0.4422,
+        "max": 0.8187
+      },
+      "confusion": {
+        "threshold": -1.153748192506425,
+        "TP": 4,
+        "FP": 4,
+        "TN": 0,
+        "FN": 0,
+        "TPR": 1.0,
+        "FPR(误报率)": 1.0,
+        "FNR(漏报率)": 0.0,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "F1": 0.6667
+      }
+    },
+    "gltr": {
+      "原理": "Top-10 词排名占比（GLTR）",
+      "auc": 0.0,
+      "auc_best_direction": 1.0,
+      "direction_flipped": true,
+      "pos_z": {
+        "n": 4,
+        "mean": -1.0826,
+        "std": 0.1896,
+        "min": -1.2809,
+        "max": -0.7922
+      },
+      "neg_z": {
+        "n": 4,
+        "mean": 0.897,
+        "std": 0.7136,
+        "min": 0.0967,
+        "max": 2.0517
+      },
+      "confusion": {
+        "threshold": -2.2808932172731016,
+        "TP": 4,
+        "FP": 4,
+        "TN": 0,
+        "FN": 0,
+        "TPR": 1.0,
+        "FPR(误报率)": 1.0,
+        "FNR(漏报率)": 0.0,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "F1": 0.6667
+      }
+    },
+    "detectgpt": {
+      "原理": "扰动曲率（DetectGPT）",
+      "auc": 0.5,
+      "auc_best_direction": 0.5,
+      "direction_flipped": false,
+      "pos_z": {
+        "n": 4,
+        "mean": -0.0122,
+        "std": 0.9846,
+        "min": -0.9881,
+        "max": 1.1746
+      },
+      "neg_z": {
+        "n": 4,
+        "mean": -0.4388,
+        "std": 0.5583,
+        "min": -0.8538,
+        "max": 0.5167
+      },
+      "confusion": {
+        "threshold": 0.6318523777589373,
+        "TP": 2,
+        "FP": 0,
+        "TN": 4,
+        "FN": 2,
+        "TPR": 0.5,
+        "FPR(误报率)": 0.0,
+        "FNR(漏报率)": 0.5,
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "F1": 0.6667
+      }
+    },
+    "binoculars": {
+      "原理": "跨困惑度比值取负（Binoculars）",
+      "auc": 1.0,
+      "auc_best_direction": 1.0,
+      "direction_flipped": false,
+      "pos_z": {
+        "n": 4,
+        "mean": 1.2355,
+        "std": 0.6999,
+        "min": 0.2673,
+        "max": 2.2046
+      },
+      "neg_z": {
+        "n": 4,
+        "mean": -1.1613,
+        "std": 0.6089,
+        "min": -2.1542,
+        "max": -0.6101
+      },
+      "confusion": {
+        "threshold": -0.17139263306502936,
+        "TP": 4,
+        "FP": 0,
+        "TN": 4,
+        "FN": 0,
+        "TPR": 1.0,
+        "FPR(误报率)": 0.0,
+        "FNR(漏报率)": 0.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "F1": 1.0
+      }
+    },
+    "ensemble": {
+      "原理": "五检测器 z-score 等权集成",
+      "auc": 0.75,
+      "auc_best_direction": 0.75,
+      "direction_flipped": false,
+      "pos_z": {
+        "n": 4,
+        "mean": 0.251,
+        "std": 0.3732,
+        "min": -0.2857,
+        "max": 0.7682
+      },
+      "neg_z": {
+        "n": 4,
+        "mean": -0.1438,
+        "std": 0.1474,
+        "min": -0.2445,
+        "max": 0.1106
+      },
+      "confusion": {
+        "threshold": 0.17271807466891825,
+        "TP": 3,
+        "FP": 0,
+        "TN": 4,
+        "FN": 1,
+        "TPR": 0.75,
+        "FPR(误报率)": 0.0,
+        "FNR(漏报率)": 0.25,
+        "accuracy": 0.875,
+        "precision": 1.0,
+        "F1": 0.8571
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "水印识别对照实验配置",
+    "gamma": 0.5,
+    "delta": 2.0,
+    "context_width_h": 1,
+    "key": "HE-HUANGXIN-202402140632",
+    "z_threshold": 4.0,
+    "generated_tokens": 320,
+    "top_k": 50,
+    "temperature": 1.0,
+    "seed": 202402140632,
+    "prompts": ["校园快递驿站排队现象", "人工智能技术对就业结构", "家乡早餐摊承载着", "本次活动复盘旨在"],
+    "control_note": "对照组为同语料中未经水印生成的 4 段 AI 文本 + 4 段人写文本，用同一密钥做 z 检验估计误报率。"
+  },
+  "attacks": [
+    {"id": "none", "desc": "原始带水印文本（基线）"},
+    {"id": "substitute_10", "desc": "近义/随机替换 10% token"},
+    {"id": "substitute_20", "desc": "近义/随机替换 20% token"},
+    {"id": "substitute_30", "desc": "近义/随机替换 30% token"},
+    {"id": "substitute_50", "desc": "近义/随机替换 50% token"},
+    {"id": "delete_10", "desc": "随机删除 10% token"},
+    {"id": "delete_20", "desc": "随机删除 20% token"},
+    {"id": "insert_10", "desc": "随机插入 10% token"},
+    {"id": "insert_20", "desc": "随机插入 20% token"},
+    {"id": "truncate_50", "desc": "截断保留前 50%"},
+    {"id": "truncate_25", "desc": "截断保留前 25%"},
+    {"id": "splice_50", "desc": "拼接 50% 人写文本"},
+    {"id": "homoglyph_20", "desc": "形近字/同音字替换 20%"},
+    {"id": "cross_key_rewrite", "desc": "换密钥（近似换模型）重述"}
+  ]
+}

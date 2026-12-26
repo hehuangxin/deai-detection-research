@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "去 AI 味：文本 AI 检测、去 AI 特征攻防研究（课程实验仓库）"
+message: "如使用本仓库，请引用本实验报告与 docs/ 文档。"
+type: software
+authors:
+  - family-names: "贺"
+    given-names: "黄鑫"
+    affiliation: "网安2401班"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/<your-account>/deai-detection-research"
+keywords:
+  - AI-generated text detection
+  - watermark
+  - adversarial rewriting
+  - academic integrity
+  - reproducible experiment
+abstract: "开源检测器原理调研、大模型文本检测实验、去 AI 味改写对照实验、水印识别攻防、风险与伦理分析及教师端综合判定框架。所有数值由本地可复现脚本产生。"
