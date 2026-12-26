@@ -53,6 +53,7 @@ def save(fig, name):
 
 
 def main():
+    np.random.seed(2024021406)  # 固定箱线图抖动点位置，保证图表逐字节可复现
     m = jload("metrics.json")
     summ = jload("summary.json")
     scores = read_csv("raw_scores.csv")
