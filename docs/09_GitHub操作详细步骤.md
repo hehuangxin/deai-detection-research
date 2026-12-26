@@ -93,13 +93,22 @@ git branch -M main          # 本地 master 改名为 main
 git push -u origin main    # 首次推送并建立追踪
 ```
 
-**认证弹窗怎么填**（Windows 会弹 Git Credential Manager 窗口，或命令行提示）：
+**认证弹窗怎么填**：Windows 会弹出标题为 **Connect to GitHub / GitHub Sign in** 的
+Git Credential Manager 窗口，默认停在 **Browser/Device** 标签：
 
-- `Username`：填 **GitHub 用户名**（不是邮箱）
-- `Password`：**粘贴步骤 3 的 Token**（不是账号密码）
+- **推荐**：点蓝色 **Sign in with your browser** → 浏览器跳到 GitHub 授权页（已登录则直接点
+  **Authorize / Continue**，若开了 2FA 再输一次验证码）→ 自动回到终端继续 push。
+  这条最省事，甚至可以不生成 Token。
+- **用 Token**：点右上角 **Token** 标签 → 粘贴步骤 3 的 `github_pat_...` → 确认。
+- **浏览器流程卡住**：回到窗口点 **Sign in with a code**，按提示打开
+  `github.com/login/device` 输入页面显示的一次性代码。
+- 若弹的是纯命令行 `Username for 'https://github.com':` / `Password for ...`：
+  Username 填 `hehuangxin`，Password **粘贴 Token**（不是账号密码）。
 
-一次成功后凭据会被记住，以后 `git push` 不再问。若没弹凭据管理器而是纯命令行不认输入，
-先执行 `git config --global credential.helper manager` 再重试。
+一次成功后凭据会被 Windows 凭据管理器记住，以后 `git push` 不再问。若弹的是错误凭据缓存导致
+反复 `Authentication failed`，到 **控制面板 → 凭据管理器 → Windows 凭据** 删掉
+`git:https://github.com` 相关条目再试；没弹凭据管理器时先执行
+`git config --global credential.helper manager`。
 
 > 备选方案 SSH key（不想用 Token 时）：
 > `ssh-keygen -t ed25519 -C "3181588080@qq.com"` → 一路回车 →
