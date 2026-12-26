@@ -9,7 +9,7 @@ authors:
 version: 1.0.0
 date-released: 2026-12-26
 license: MIT
-repository-code: "https://github.com/<your-account>/deai-detection-research"
+repository-code: "https://github.com/hehuangxin/DEAI-detection-research"
 keywords:
   - AI-generated text detection
   - watermark

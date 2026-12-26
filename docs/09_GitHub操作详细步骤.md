@@ -1,8 +1,11 @@
 # 09 GitHub 详细操作步骤（从零到拿到仓库链接）
 
 > 适用：学号 202402140632 贺黄鑫 网安2401班，本次作业仓库推送。
-> 本地工程已就绪（6 个提交，作者 `贺黄鑫 <3181588080@qq.com>`，工作区干净，无 remote），
-> 只差在 GitHub 网页上建仓库 + 生成 Token + 本地推送这三件事。
+> 本地工程已就绪（作者 `贺黄鑫 <3181588080@qq.com>`，工作区干净，`origin` 已配好）。
+>
+> **当前进度**：步骤 1、2 已完成（用户名 `hehuangxin`，Public 空仓库 `DEAI-detection-research` 已建好）。
+> 接下来只需做 **步骤 3 生成 Token → 步骤 4 推送 → 步骤 5 验证 → 步骤 6 学习通**，
+> 其中步骤 4 的 `git remote add origin` 已由本地配置好，可跳过。
 
 ## 步骤 0（安全，建议先做）：修改密码并开启两步验证
 
@@ -23,7 +26,7 @@
 
 - 登录 GitHub → 右上角头像，下拉菜单里 `@` 后面那串就是用户名（例如 `@hhx2024`）。
 - 或打开 **Settings → Public profile**，看页面 URL `https://github.com/用户名`。
-- 记下来，下文统一写作 `<用户名>`。
+- 你的用户名是 `hehuangxin`，下文命令已按此填好。
 
 > 如果还没注册：打开 https://github.com/signup ，用 `3181588080@qq.com` 注册，
 > 邮箱验证后设置用户名即可。注册时的用户名以后可以在 Settings → Account → Change username 改。
@@ -44,7 +47,7 @@
 
 3. 点 **Create repository**。
 4. 创建后会停在一个「Quick setup」页面，上面有一行 URL：
-   `https://github.com/<用户名>/deai-detection-research.git` —— 复制它，步骤 4 要用。
+   `https://github.com/hehuangxin/DEAI-detection-research.git` —— 复制它，步骤 4 要用。
 
 ## 步骤 3：生成 Personal Access Token（代替密码）
 
@@ -60,7 +63,7 @@ GitHub 自 2021-08 起禁用 HTTPS Git 的账号密码，push 必须用 Token。
 | Token name | `deai-homework-push` |
 | Expiration | `30 days`（够用；作业交完自动过期更安全） |
 | Description | 可留空 |
-| Resource owner | 选你自己（`<用户名>`） |
+| Resource owner | 选你自己（`hehuangxin`） |
 | Repository access | **Only select repositories** → 勾 `deai-detection-research` |
 | Permissions → Repository permissions | 找到 **Contents**，设为 **Read and write**；其余保持 No access / Read-only |
 
@@ -77,11 +80,11 @@ GitHub 自 2021-08 起禁用 HTTPS Git 的账号密码，push 必须用 Token。
 ```bash
 cd "C:/Users/落寞的挫败旋律/WorkBuddy/2026-12-26-12-58-43"
 
-# 确认状态干净、无 remote
+# 确认状态干净、origin 已配置（应显示 https://github.com/hehuangxin/DEAI-detection-research.git）
 git status --short && git remote -v
 
-# 绑定远程（把 <用户名> 换成步骤 1 查到的）
-git remote add origin https://github.com/<用户名>/deai-detection-research.git
+# 本地已配好 origin，下面这行仅在 remote 丢失时才需要重设：
+# git remote add origin https://github.com/hehuangxin/DEAI-detection-research.git
 git branch -M main          # 本地 master 改名为 main
 git push -u origin main    # 首次推送并建立追踪
 ```
@@ -97,15 +100,15 @@ git push -u origin main    # 首次推送并建立追踪
 > 备选方案 SSH key（不想用 Token 时）：
 > `ssh-keygen -t ed25519 -C "3181588080@qq.com"` → 一路回车 →
 > `cat ~/.ssh/id_ed25519.pub` 全选复制 → GitHub **Settings → SSH and GPG keys → New SSH key** 粘贴 →
-> `git remote set-url origin git@github.com:<用户名>/deai-detection-research.git` → `git push -u origin main`。
+> `git remote set-url origin git@github.com:hehuangxin/deai-detection-research.git` → `git push -u origin main`。
 
 ## 步骤 5：验证推送成功
 
-浏览器打开 `https://github.com/<用户名>/deai-detection-research` ，逐项确认：
+浏览器打开 `https://github.com/hehuangxin/DEAI-detection-research` ，逐项确认：
 
 - 仓库名旁标着 **Public**；
 - 文件列表里有 `README.md`、`LICENSE`、`CITATION.cff`、`deai/`、`scripts/`、`data/`、`results/`、`charts/`、`docs/`、`tool/`；
-- 点 **commits**（或 `6 Commits`）能看到 6 条提交，作者都是 `贺黄鑫`，
+- 点 **commits** 能看到全部提交，作者都是 `贺黄鑫`，
   点开任一提交邮箱应为 `3181588080@qq.com`；
 - 点 `charts/index.html` 或 `charts/fig1_detector_auc.png` 能正常预览；
 - 顶部 **Code** 标签页能看到 README 渲染内容（中文字体正常）。
@@ -114,7 +117,7 @@ git push -u origin main    # 首次推送并建立追踪
 
 ## 步骤 6：把链接交到学习通
 
-- 复制地址栏 `https://github.com/<用户名>/deai-detection-research`
+- 复制地址栏 `https://github.com/hehuangxin/DEAI-detection-research`
 - 填进学习通作业文本框/备注（模板见 `docs/08_学习通提交清单.md`）
 - 附件上传根目录的 `作业提交包_202402140632_贺黄鑫.zip`
 
@@ -130,7 +133,7 @@ git add CITATION.cff && git commit -m "docs: 更新仓库地址" && git push
 
 | 报错 | 原因 / 处理 |
 | --- | --- |
-| `remote origin already exists` | 之前加过：`git remote set-url origin https://github.com/<用户名>/deai-detection-research.git` |
+| `remote origin already exists` | 之前加过：`git remote set-url origin https://github.com/hehuangxin/DEAI-detection-research.git` |
 | `Authentication failed` / `Invalid username or password` | 密码栏粘的是账号密码 → 换成 Token；用户名填的是邮箱 → 换成 GitHub 用户名 |
 | `Repository not found` | 仓库名/用户名拼错、仓库是 Private 而 Token 没授权、或 Token 只勾了别的仓库 → 回步骤 3 检查 Repository access |
 | `failed to push some refs` / `! [rejected]` | 建仓库时勾了 README/license 导致远程有初始提交 → 新建空仓库重来；确实需要时用 `git pull --rebase origin main` 后再 push |
